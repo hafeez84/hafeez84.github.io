@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
     <!-- Animate.css -->
     <link rel="stylesheet" href="css/animate.css">
     <!-- Icomoon Icon Fonts-->
@@ -77,12 +78,10 @@
                             </figure>
                             <div class="fh5co-text">
                                 <h1 class="border-bottom">Hafizullah Qasemi</h1>
-                                <p class="intro-position ">
-                                    <span>Web Developer</span> <a>|</a>
-                                    <span>Learner</span> <a>|</a>
-                                    <span>CS Student</span>
-                                    <!--                                <span> #TsODO make it courser writter</span>-->
+                                <p class="intro-position " id="typewriter">
+                                    
                                 </p>
+                                
                                 <ul class="fh5co-social">
                                     <li><a href="mailto:hafizullah.qasemi@bil.omu.edu.tr" target="_blank"><i
                                                 class="icon-paper-plane"></i></a></li>
@@ -370,6 +369,16 @@
             </div>
         </footer>
     </div>
+    
+    <script type="text/javascript">
+    const typewriter = new Typewriter('#typewriter', {
+      strings: ["<span>Web Developer</span> <a>|</a> <span>Learner</span> <a>|</a> <span>CS Student</span>"],
+        cursor: "<a><b >|</b></a>",
+      autoStart: true,
+      loop: true,
+        changeCursor: "<a><b>|</b></a>"
+    });
+  </script>
 
     <!-- jQuery -->
     <script src="js/jquery.min.js"></script>

@@ -84,6 +84,15 @@
 		})
 	};
 
+    
+    const typewriter = new Typewriter('#typewriter', {
+      strings: ["<span>Web Developer</span> <a>|</a> <span>Learner</span> <a>|</a> <span>CS Student</span>"],
+        cursor: "<a><b >|</b></a>",
+      autoStart: true,
+      loop: true,
+        changeCursor: "<a><b>|</b></a>"
+    });
+    
 	// Document on load.
 	$(function(){
 		tabContainer();
