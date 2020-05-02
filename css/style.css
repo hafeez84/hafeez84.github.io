@@ -457,3 +457,99 @@ figure {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+
+
+h2 {
+  text-transform: capitalize !important;
+  margin-bottom: 5px !important;
+}
+
+.col-center {
+  margin: 0 auto;
+  float: none !important;
+}
+
+p {
+  font-size: 18px;
+}
+
+.li .badge {
+  font-size: 16px;
+}
+
+.carousel .item {
+  color: #999;
+  font-size: 16px;
+  text-align: center;
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.carousel .testimonial {
+  padding: 0px 0 20px;
+}
+
+.carousel .overview {
+  font-style: italic;
+}
+
+.carousel .overview b {
+  text-transform: uppercase;
+  color: #7AA641;
+}
+
+.carousel .carousel-control {
+  width: 40px;
+  height: 40px;
+  /*    margin-top: -20px;*/
+  top: 88%;
+  background: none;
+}
+
+.carousel-control i {
+  font-size: 68px;
+  line-height: 42px;
+  position: absolute;
+  display: inline-block;
+  color: rgba(0, 0, 0, 0.8);
+  text-shadow: 0 3px 3px #e6e6e6, 0 0 0 #000;
+}
+
+.carousel .carousel-indicators {
+  bottom: -40px;
+}
+
+.carousel-indicators li,
+.carousel-indicators li.active {
+  width: 10px;
+  height: 10px;
+  margin: 1px 3px;
+  border-radius: 50%;
+}
+
+.carousel-indicators li {
+  background: #999;
+  border-color: transparent;
+  box-shadow: inset 0 2px 1px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-indicators li.active {
+  background: #555;
+  box-shadow: inset 0 2px 1p x rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  font-size: 16px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+img {
+  border-radius: 50%;
+}
+
+p.testimonial {
+  font-style: italic;
+}
