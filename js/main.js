@@ -37,17 +37,17 @@
 		}, 200);
 	};
 
-	var pieChart = function() {
-		$('.chart').easyPieChart({
-			scaleColor: false,
-			lineWidth: 10,
-			lineCap: 'butt',
-			barColor: '#17e7a4',
-			trackColor:	"#000000",
-			size: 160,
-			animate: 1000
-		});
-	};
+//	var pieChart = function() {
+//		$('.chart').easyPieChart({
+//			scaleColor: false,
+//			lineWidth: 10,
+//			lineCap: 'butt',
+//			barColor: '#17e7a4',
+//			trackColor:	"#000000",
+//			size: 160,
+//			animate: 1000
+//		});
+//	};
 
 	var tabContainer = function() {
 		getHeight();
@@ -83,8 +83,6 @@
 			
 		})
 	};
-
-    
     const typewriter = new Typewriter('#typewriter', {
       strings: ["<span>Web Developer</span> <a>|</a> <span>Learner</span> <a>|</a> <span>CS Student</span>"],
         cursor: "<a><b >|</b></a>",
@@ -93,12 +91,114 @@
         changeCursor: "<a><b>|</b></a>"
     });
     
+    
+    var touchStartCoords =  {'x':-1, 'y':-1}, // X and Y coordinates on mousedown or touchstart events.
+    touchEndCoords = {'x':-1, 'y':-1},// X and Y coordinates on mouseup or touchend events.
+    direction = 'undefined',// Swipe direction
+    minDistanceXAxis = 30,// Min distance on mousemove or touchmove on the X axis
+    maxDistanceYAxis = 30,// Max distance on mousemove or touchmove on the Y axis
+    maxAllowedTime = 1000,// Max allowed time between swipeStart and swipeEnd
+    startTime = 0,// Time on swipeStart
+    elapsedTime = 0,// Elapsed time between swipeStart and swipeEnd
+    targetElement = document.getElementById('el');// Element to delegate
+
+    function swipeStart(e) {
+      e = e ? e : window.event;
+      e = ('changedTouches' in e)?e.changedTouches[0] : e;
+      touchStartCoords = {'x':e.pageX, 'y':e.pageY};
+      startTime = new Date().getTime();
+    }
+
+    function swipeMove(e){
+      e = e ? e : window.event;
+    }
+
+    function swipeEnd(e) {
+      e = e ? e : window.event;
+      e = ('changedTouches' in e)?e.changedTouches[0] : e;
+      touchEndCoords = {'x':e.pageX - touchStartCoords.x, 'y':e.pageY - touchStartCoords.y};
+      elapsedTime = new Date().getTime() - startTime;
+      if (elapsedTime <= maxAllowedTime){
+        if (Math.abs(touchEndCoords.x) >= minDistanceXAxis && Math.abs(touchEndCoords.y) <= maxDistanceYAxis){
+          direction = (touchEndCoords.x < 0)? 'left' : 'right';
+            
+            
+            var el, eid;
+            for(var i = 1; i != 5; i++){
+                el = document.getElementById(i.toString());
+                if( el != null){
+                    if(el.classList.contains("active")){
+                        eid=i;
+                        break;
+                    }
+                }
+            }
+            var liel, liid;
+            for(var i = 6; i != 10; i++){
+                liel = document.getElementById(i.toString());
+                if(liel != null){
+                    if(liel.classList.contains("active")){
+                        liid=i;
+                        break;
+                    }
+                }
+                
+            }
+          switch(direction){
+            case 'left':
+                  liel.classList.remove("active");
+                  if(liid == 9){
+                      liid = 5;
+                  }
+                  document.getElementById((liid+1).toString()).classList.add("active");
+                  
+                  el.classList.remove("active");
+                  if(eid == 4){
+                      eid = 0;
+                  }
+                document.getElementById((eid + 1).toString()).classList.add("active");
+                break;
+            case 'right':
+                  liel.classList.remove("active");
+                  if(liid == 6){
+                      liid = 9;
+                  }else{
+                      liid--;
+                  }
+                  document.getElementById(liid.toString()).classList.add("active");
+                  
+                  el.classList.remove("active");
+                  if(eid == 1){
+                      eid = 4;
+                  }else{
+                    eid--;  
+                  }
+                document.getElementById((eid).toString()).classList.add("active");
+                break;
+          }
+        }
+      }
+    }
+
+    function addMultipleListeners(el, s, fn) {
+      var evts = s.split(' ');
+      for (var i=0, iLen=evts.length; i<iLen; i++) {
+        el.addEventListener(evts[i], fn, false);
+      }
+    }
+
+    addMultipleListeners(targetElement, 'mousedown touchstart', swipeStart);
+    addMultipleListeners(targetElement, 'mousemove touchmove', swipeMove);
+    addMultipleListeners(targetElement, 'mouseup touchend', swipeEnd);
+    
 	// Document on load.
 	$(function(){
 		tabContainer();
 		tabClickTrigger();
 
 	});
+    
+    
 
 
 }());
