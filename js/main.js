@@ -1,5 +1,5 @@
 ;(function () {
-	
+
 	'use strict';
 
 
@@ -29,7 +29,7 @@
 		var extraHeight = 0;
 
 		if ( isMobile.any() ) extraHeight = 50;
-		
+
 		setTimeout(function(){
 			$('#fh5co-main').stop().animate({
 				'height': $('.fh5co-tab-content.active').height() + extraHeight
@@ -80,7 +80,7 @@
 					pieChart();
 				}, 800);
 			}
-			
+
 		})
 	};
     const typewriter = new Typewriter('#typewriter', {
@@ -90,13 +90,13 @@
       loop: true,
         changeCursor: "<a><b>|</b></a>"
     });
-    
-    
+
+
     var touchStartCoords =  {'x':-1, 'y':-1}, // X and Y coordinates on mousedown or touchstart events.
     touchEndCoords = {'x':-1, 'y':-1},// X and Y coordinates on mouseup or touchend events.
     direction = 'undefined',// Swipe direction
-    minDistanceXAxis = 30,// Min distance on mousemove or touchmove on the X axis
-    maxDistanceYAxis = 30,// Max distance on mousemove or touchmove on the Y axis
+    minDistanceXAxis = 100,// Min distance on mousemove or touchmove on the X axis
+    maxDistanceYAxis = 100,// Max distance on mousemove or touchmove on the Y axis
     maxAllowedTime = 1000,// Max allowed time between swipeStart and swipeEnd
     startTime = 0,// Time on swipeStart
     elapsedTime = 0,// Elapsed time between swipeStart and swipeEnd
@@ -121,8 +121,8 @@
       if (elapsedTime <= maxAllowedTime){
         if (Math.abs(touchEndCoords.x) >= minDistanceXAxis && Math.abs(touchEndCoords.y) <= maxDistanceYAxis){
           direction = (touchEndCoords.x < 0)? 'left' : 'right';
-            
-            
+
+
             var el, eid;
             for(var i = 1; i != 5; i++){
                 el = document.getElementById(i.toString());
@@ -142,7 +142,7 @@
                         break;
                     }
                 }
-                
+
             }
           switch(direction){
             case 'left':
@@ -151,7 +151,7 @@
                       liid = 5;
                   }
                   document.getElementById((liid+1).toString()).classList.add("active");
-                  
+
                   el.classList.remove("active");
                   if(eid == 4){
                       eid = 0;
@@ -166,12 +166,12 @@
                       liid--;
                   }
                   document.getElementById(liid.toString()).classList.add("active");
-                  
+
                   el.classList.remove("active");
                   if(eid == 1){
                       eid = 4;
                   }else{
-                    eid--;  
+                    eid--;
                   }
                 document.getElementById((eid).toString()).classList.add("active");
                 break;
@@ -187,18 +187,17 @@
       }
     }
 
-    addMultipleListeners(targetElement, 'mousedown touchstart', swipeStart);
-    addMultipleListeners(targetElement, 'mousemove touchmove', swipeMove);
-    addMultipleListeners(targetElement, 'mouseup touchend', swipeEnd);
-    
 	// Document on load.
 	$(function(){
 		tabContainer();
 		tabClickTrigger();
+		addMultipleListeners(targetElement, 'mousedown touchstart', swipeStart);
+    addMultipleListeners(targetElement, 'mousemove touchmove', swipeMove);
+    addMultipleListeners(targetElement, 'mouseup touchend', swipeEnd);
 
 	});
-    
-    
+
+
 
 
 }());
