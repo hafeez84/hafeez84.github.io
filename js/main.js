@@ -75,11 +75,11 @@
 				getHeight();
 			}, 500);
 
-			if ( pie === 'yes' ) {
-				setTimeout(function(){
-					pieChart();
-				}, 800);
-			}
+//			if ( pie === 'yes' ) {
+//				setTimeout(function(){
+//					pieChart();
+//				}, 800);
+//			}
 
 		})
 	};
@@ -152,11 +152,14 @@
                   }
                   document.getElementById((liid+1).toString()).classList.add("active");
 
-                  el.classList.remove("active");
+                  $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
+                  el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
                   if(eid == 4){
                       eid = 0;
                   }
-                document.getElementById((eid + 1).toString()).classList.add("active");
+                  document.getElementById((eid + 1).toString()).classList.add("active", 'fadeInUp', 'animated');
+                  getHeight();
+                  
                 break;
             case 'right':
                   liel.classList.remove("active");
@@ -167,13 +170,16 @@
                   }
                   document.getElementById(liid.toString()).classList.add("active");
 
-                  el.classList.remove("active");
+                  $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
+                  el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
                   if(eid == 1){
                       eid = 4;
                   }else{
                     eid--;
                   }
-                document.getElementById((eid).toString()).classList.add("active");
+                  document.getElementById((eid).toString()).classList.add("active", 'fadeInUp', 'animated');
+                  getHeight();
+                  
                 break;
           }
         }
