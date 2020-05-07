@@ -151,14 +151,16 @@
                       liid = 5;
                   }
                   document.getElementById((liid+1).toString()).classList.add("active");
-
-                  $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
-                  el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
-                  if(eid == 4){
-                      eid = 0;
-                  }
-                  document.getElementById((eid + 1).toString()).classList.add("active", 'fadeInUp', 'animated');
-                  getHeight();
+                  
+                  setTimeout(function(){
+                      $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
+                      el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
+                      if(eid == 4){
+                          eid = 0;
+                      }
+                      document.getElementById((eid + 1).toString()).classList.add("active", 'fadeInUp', 'animated');
+                      getHeight();
+                  },500);
                   
                 break;
             case 'right':
@@ -168,17 +170,21 @@
                   }else{
                       liid--;
                   }
+                  
                   document.getElementById(liid.toString()).classList.add("active");
+                  setTimeout(function(){
+                      $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
+                      el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
+                      if(eid == 1){
+                          eid = 4;
+                      }else{
+                        eid--;
+                      }
+                      document.getElementById((eid).toString()).classList.add("active", 'fadeInUp', 'animated');
+                      getHeight();
+                  }, 500);
 
-                  $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
-                  el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
-                  if(eid == 1){
-                      eid = 4;
-                  }else{
-                    eid--;
-                  }
-                  document.getElementById((eid).toString()).classList.add("active", 'fadeInUp', 'animated');
-                  getHeight();
+                  
                   
                 break;
           }
@@ -202,8 +208,4 @@
     addMultipleListeners(targetElement, 'mouseup touchend', swipeEnd);
 
 	});
-
-
-
-
 }());
