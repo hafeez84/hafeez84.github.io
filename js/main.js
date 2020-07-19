@@ -84,7 +84,7 @@
 		})
 	};
     const typewriter = new Typewriter('#typewriter', {
-      strings: ["<span>Software Developer</span> <a>|</a> <span>Learner</span>"],
+      strings: ["<span>Software Developer at <a href='https://www.yields.io/' target='_blank'>Yields.io</a> </span> <a>|</a> <span>Learner</span>"],
         cursor: "<a><b >|</b></a>",
       autoStart: true,
       loop: true,
