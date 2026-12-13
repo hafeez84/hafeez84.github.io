@@ -83,18 +83,6 @@
 
 		})
 	};
-    const typewriter = new Typewriter('#typewriter', {
-      strings: [
-        "<span>Software Engineer at <a href='https://www.yields.io/' target='_blank'>Yields.io</a></span>",
-        "<span>Backend & Full-stack</span>",
-        "<span>Scala · TypeScript · Python</span>"
-      ],
-        cursor: "<a><b >|</b></a>",
-      autoStart: true,
-      loop: true,
-        changeCursor: "<a><b>|</b></a>"
-    });
-
 
     var touchStartCoords =  {'x':-1, 'y':-1}, // X and Y coordinates on mousedown or touchstart events.
     touchEndCoords = {'x':-1, 'y':-1},// X and Y coordinates on mouseup or touchend events.
@@ -207,9 +195,10 @@
 	$(function(){
 		tabContainer();
 		tabClickTrigger();
-		addMultipleListeners(targetElement, 'mousedown touchstart', swipeStart);
-    addMultipleListeners(targetElement, 'mousemove touchmove', swipeMove);
-    addMultipleListeners(targetElement, 'mouseup touchend', swipeEnd);
+		// Touch only: with mouse events, selecting text by dragging switched tabs.
+		addMultipleListeners(targetElement, 'touchstart', swipeStart);
+    addMultipleListeners(targetElement, 'touchmove', swipeMove);
+    addMultipleListeners(targetElement, 'touchend', swipeEnd);
 
 	});
 }());
