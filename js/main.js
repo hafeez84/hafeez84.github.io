@@ -116,7 +116,7 @@
 
 
             var el, eid;
-            for(var i = 1; i != 5; i++){
+            for(var i = 1; i != 6; i++){
                 el = document.getElementById(i.toString());
                 if( el != null){
                     if(el.classList.contains("active")){
@@ -126,7 +126,7 @@
                 }
             }
             var liel, liid;
-            for(var i = 6; i != 10; i++){
+            for(var i = 6; i != 11; i++){
                 liel = document.getElementById(i.toString());
                 if(liel != null){
                     if(liel.classList.contains("active")){
@@ -139,7 +139,7 @@
           switch(direction){
             case 'left':
                   liel.classList.remove("active");
-                  if(liid == 9){
+                  if(liid == 10){
                       liid = 5;
                   }
                   document.getElementById((liid+1).toString()).classList.add("active");
@@ -147,7 +147,7 @@
                   setTimeout(function(){
                       $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
                       el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
-                      if(eid == 4){
+                      if(eid == 5){
                           eid = 0;
                       }
                       document.getElementById((eid + 1).toString()).classList.add("active", 'fadeInUp', 'animated');
@@ -158,7 +158,7 @@
             case 'right':
                   liel.classList.remove("active");
                   if(liid == 6){
-                      liid = 9;
+                      liid = 10;
                   }else{
                       liid--;
                   }
@@ -168,7 +168,7 @@
                       $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
                       el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
                       if(eid == 1){
-                          eid = 4;
+                          eid = 5;
                       }else{
                         eid--;
                       }
@@ -195,6 +195,11 @@
 	$(function(){
 		tabContainer();
 		tabClickTrigger();
+		// "View resume" button on the profile opens the matching tab
+		$('.fh5co-cta a[data-tab]').on('click', function(event) {
+			event.preventDefault();
+			$('.fh5co-tab-menu a[data-tab="' + $(this).data('tab') + '"]').click();
+		});
 		// Touch only: with mouse events, selecting text by dragging switched tabs.
 		addMultipleListeners(targetElement, 'touchstart', swipeStart);
     addMultipleListeners(targetElement, 'touchmove', swipeMove);

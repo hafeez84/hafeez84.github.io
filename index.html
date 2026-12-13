@@ -54,6 +54,7 @@
                 <li class="" id="7"><a href="#" data-tab="2"><span class="icon icon-black-tie"></span><span class="menu-text">Experience</span></a></li>
                 <li class="" id="8"><a href="#" data-tab="3" data-pie="yes"><span class="icon icon-fighter-jet"></span><span class="menu-text">Skills</span></a></li>
                 <li class="" id="9"><a href="#" data-tab="4"><span class="icon icon-graduation-cap"></span><span class="menu-text">Education</span></a></li>
+                <li class="" id="10"><a href="#" data-tab="5"><span class="icon icon-file-text-o"></span><span class="menu-text">Resume</span></a></li>
             </ul>
             <div class="fh5co-tab-content active" data-content="1" id="1">
                 <div class="fh5co-content-inner text-center">
@@ -78,6 +79,7 @@
                                 </ul>
                                 <p class="fh5co-cta">
                                     <a href="mailto:h.qasemy@gmail.com">Email me</a>
+                                    <a href="#" data-tab="5">View resume</a>
                                 </p>
                             </div>
 
@@ -409,6 +411,160 @@
 
                         </div>
 
+                    </div>
+                </div>
+            </div>
+            <div class="fh5co-tab-content" data-content="5" id="5">
+                <div class="fh5co-content-inner">
+                    <!-- Same content as the PDF CV, without the phone number -->
+                    <div class="resume">
+                        <div class="resume-head">
+                            <h1>HAFIZULLAH QASEMI</h1>
+                            <p><b>Software Engineer ⋄ Backend &amp; Full-stack ⋄ 7+ years</b></p>
+                            <p>Scala ⋄ Python ⋄ TypeScript ⋄ Event Sourcing ⋄ CQRS ⋄ Kafka ⋄ PostgreSQL ⋄ Kubernetes ⋄
+                                AWS ⋄ Angular ⋄ React</p>
+                            <p>Brussels, Belgium (CET) ⋄ <a href="mailto:h.qasemy@gmail.com">h.qasemy@gmail.com</a></p>
+                            <p><a href="https://www.linkedin.com/in/hafizullahqasemi" target="_blank">linkedin.com/in/hafizullahqasemi</a>
+                                ⋄ <a href="https://github.com/hafeez84" target="_blank">github.com/hafeez84</a></p>
+                        </div>
+
+                        <h2>Summary</h2>
+                        <ul>
+                            <li><b>Backend &amp; distributed systems:</b> 7+ years building software; at Yields.io,
+                                event-driven microservices (Event Sourcing, CQRS, DDD) for a financial platform used by
+                                <b>HSBC, Westpac and BNP Paribas</b>.</li>
+                            <li><b>Ownership &amp; migrations:</b> primary owner of most of the backend; led the migrations
+                                from Akka to Apache Pekko and to S3-compatible storage, and the retirement of Kafka.</li>
+                            <li><b>APIs &amp; security:</b> API-first with OpenAPI since 2021; own the authorization
+                                service, with per-request checks, Keycloak (OAuth2/OIDC) and audited decisions.</li>
+                            <li><b>Full stack:</b> Scala, Python and TypeScript in production; Angular (NgRx) front end
+                                with OAuth 2.0/OIDC login and role-based UI; React features; reusable UI components.</li>
+                            <li><b>Cloud &amp; delivery:</b> Docker, Kubernetes, Helm and GitOps (ArgoCD) on AWS (EKS) and
+                                GCP.</li>
+                            <li><b>Team &amp; learning:</b> architecture and PR reviews; recommended on LinkedIn by Yields’
+                                CTO and a Sport Compass co-founder; learned Scala, CQRS and DDD on the job and open to new
+                                technologies.</li>
+                        </ul>
+
+                        <h2>Experience</h2>
+                        <h3>Software Engineer <span class="when">Jul 2020 – Present</span></h3>
+                        <p>Yields.io – <i>enterprise financial platform for global banks</i>
+                            <span class="when"><i>Brussels, Belgium</i></span></p>
+                        <ul>
+                            <li>Grew from junior engineer to <b>primary owner of most of the backend</b>: authorization and
+                                event-store services (Scala), the YARN Spark/HDFS compute unit and Python client plugins.</li>
+                            <li>Architected <b>Scala 2.13 microservices</b> with <b>Event Sourcing, CQRS and DDD</b>,
+                                processing about <b>100k events a day</b> and rebuilding them on demand for auditable,
+                                reproducible computations.</li>
+                            <li><b>Led three production migrations:</b> services from Akka to <b>Apache Pekko</b>; client
+                                data from Kubernetes volumes (PVCs) to <b>S3-compatible storage</b>; retiring
+                                <b>Kafka</b>-based messaging.</li>
+                            <li>Built <b>HTTP APIs</b> with Akka HTTP and the Typelevel stack (Cats, Cats Effect),
+                                API-first from OpenAPI specs that generate our Akka HTTP and Python clients.</li>
+                            <li>Own the <b>authorization service</b>: role and permission rules checked on every request,
+                                Keycloak (OAuth2/OIDC) tokens, and an audit of each allow/deny decision.</li>
+                            <li>Worked across the stack: maintained the customer-facing <b>Angular (TypeScript)</b> app,
+                                implemented <b>OAuth 2.0/OIDC login</b> (Keycloak) with token refresh and role-based UI,
+                                and built <b>React</b> features.</li>
+                            <li>Built production <b>Python</b> services, APIs and PySpark jobs; designed a configurable
+                                <b>Task Runner</b> for client-specific workloads and contributed to a plugin-based
+                                integration middleware.</li>
+                            <li>Designed fault-tolerant <b>Akka/Pekko actor systems</b> with reliable delivery and state
+                                recovery.</li>
+                            <li>Maintained <b>Kafka</b> messaging to a Spark data-lake service (Alpakka, avro4s):
+                                per-entity keys for ordering, offsets committed after processing, idempotent consumers.</li>
+                            <li>Designed <b>PostgreSQL</b> schemas, wrote migrations and tuned queries and indexes (Slick)
+                                for the event-sourced platform and its services.</li>
+                            <li>As the sole engineer, delivered <b>GCP Dataproc Serverless Spark</b> support on time, from
+                                requirements to a tested feature, letting clients run on their own Spark (Dataproc,
+                                Databricks).</li>
+                            <li>Containerized services with <b>Docker</b> and deployed them to <b>Kubernetes on AWS
+                                (EKS)</b> and GCP via <b>CI/CD and GitOps (ArgoCD)</b>, improving deployment reliability
+                                and reducing rollbacks.</li>
+                            <li>Worked directly with <b>bank clients, product managers and compliance/security teams</b>
+                                to define rules and requirements; created or reviewed design docs, migration plans and
+                                runbooks.</li>
+                            <li>Wrote <b>unit, property-based, integration and E2E tests</b> (ScalaCheck, Specs2,
+                                testcontainers, Pytest, Java Selenium); partnered with the team lead on PR reviews;
+                                <b>mentored interns</b>.</li>
+                        </ul>
+                        <h3>Erasmus+ Intern <span class="when">Jul 2019 – Sep 2019</span></h3>
+                        <p>Yields.io <span class="when"><i>Brussels, Belgium</i></span></p>
+                        <ul>
+                            <li>Worked on a Scala back-end API (Slick, PostgreSQL), Angular and Pytest E2E tests;
+                                completed tasks in roughly half the allocated time; commended by the co-founder and the
+                                team lead.</li>
+                        </ul>
+                        <h3>Junior Full-stack Developer <span class="when">Jan 2019 – Jun 2019</span></h3>
+                        <p>Sport Compass <span class="when"><i>Copenhagen, Denmark</i></span></p>
+                        <ul>
+                            <li>Built full-stack features with Ruby on Rails, MySQL, Docker, JavaScript and RSpec while
+                                the company onboarded new clients; received commendations for this work.</li>
+                        </ul>
+                        <h3>Intern <span class="when">Aug 2018 – Sep 2018</span></h3>
+                        <p>Codebase – <i>ASP.NET MVC, SQL Server, JavaScript, Bootstrap, CSS</i>
+                            <span class="when"><i>Ankara, Turkey</i></span></p>
+
+                        <h2>Skills</h2>
+                        <p><b>Languages:</b> Scala, Python, TypeScript, JavaScript, SQL, Ruby<br>
+                            <b>Backend:</b> Akka/Pekko (Actors, HTTP, Streams, Persistence), Cats Effect, Slick, Flask,
+                            Django REST<br>
+                            <b>Front end:</b> Angular (NgRx), React, HTML/CSS, component libraries<br>
+                            <b>Architecture:</b> Event Sourcing, CQRS, DDD, event-driven microservices, REST/OpenAPI,
+                            WebSockets<br>
+                            <b>Messaging &amp; data:</b> Kafka (Alpakka), Avro, Spark (Dataproc, YARN), PySpark, HDFS,
+                            JupyterHub<br>
+                            <b>Databases &amp; storage:</b> PostgreSQL (schema design, migrations, tuning), MySQL,
+                            S3-compatible storage<br>
+                            <b>Security:</b> OAuth2/OIDC, Keycloak, Vault<br>
+                            <b>Cloud &amp; DevOps:</b> Kubernetes, Docker, Helm, ArgoCD (GitOps), Jenkins, GCP, AWS (EKS,
+                            S3), Linux<br>
+                            <b>Testing:</b> ScalaCheck, Specs2, testcontainers, Pytest, Selenium (Java)<br>
+                            <b>AI tooling:</b> Claude Code (with MCP servers), GitHub Copilot, OpenAI API<br>
+                            <b>Familiar with:</b> Java, Terraform, Redis, Grafana, Prometheus</p>
+
+                        <h2>Projects &amp; Freelance</h2>
+                        <h3>Qtickers – Automated Crypto Trading Platform (Scala, Flutter)
+                            <span class="when"><a href="https://qtickers.com" target="_blank">qtickers.com</a></span></h3>
+                        <ul>
+                            <li>Designed and built a trading engine that monitors markets 24/7 and places live orders on
+                                Binance, with a <b>Scala</b> backend serving its API with <b>Akka HTTP</b> and Circe, and a
+                                Flutter client.</li>
+                            <li>Integrated the <b>Binance API</b> via the Akka HTTP client and Binance’s Java connector:
+                                signed orders (HMAC-SHA256), WebSocket market streams, REST polling, rate limiting and
+                                retries.</li>
+                            <li>Enforces per-user limits, an allow-list of symbols and strategies, and auto-stop rules.</li>
+                        </ul>
+                        <h3>Freelance – Python Backend (client work)</h3>
+                        <ul>
+                            <li>Built a production <b>Twilio Voice SDK server in Python/Flask</b>, with request signature
+                                validation and per-user caller ID logic.</li>
+                            <li>Operated a client’s <b>Django/Celery/Gunicorn</b> platform on a Linux VPS: deployments,
+                                systemd services, Docker containers, SSH access and nginx log analysis for intrusion
+                                attempts.</li>
+                        </ul>
+                        <h3>Ovasaabi – AI-powered GCE Learning Platform
+                            <span class="when"><a href="https://ovasaabi.com/" target="_blank">ovasaabi.com</a></span></h3>
+                        <ul>
+                            <li>Co-built an AI-assisted exam-prep platform (<b>Django</b> backend, Flutter client, OpenAI
+                                LLM APIs) that supported students in the 2024 national GCE exams; part of the Microsoft
+                                for Startups program.</li>
+                        </ul>
+
+                        <h2>Education</h2>
+                        <h3>Bachelor of Computer Engineering, <span class="normal">Ondokuz Mayıs University</span>
+                            <span class="when">2016 – 2020 / Samsun, Turkey</span></h3>
+                        <ul>
+                            <li>Awarded the highly competitive <b>Türkiye Bursları</b> fully funded government
+                                scholarship; selected for the <b>Erasmus+</b> exchange in Belgium (2019).</li>
+                        </ul>
+                        <h3>Computer Engineering, <span class="normal">Kyrgyzstan-Turkey Manas University</span>
+                            <span class="when">2015 – 2016</span></h3>
+                        <p><b>Certifications:</b> Scala Cats, Cats Effect (Rock the JVM)</p>
+
+                        <h2>Languages</h2>
+                        <p>Turkmen (native), Turkish (fluent), English (professional), Persian, Kyrgyz (limited), French
+                            (basic)</p>
                     </div>
                 </div>
             </div>

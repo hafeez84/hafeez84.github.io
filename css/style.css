@@ -591,6 +591,87 @@ img {
 .fh5co-summary b {
     color: #fff;
 }
+/* Resume tab: the CV as a white page; overrides the dark theme's heading, link and paragraph styles */
+.resume {
+    background: #fff;
+    color: #222;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: left;
+    padding: 2.5em 2em;
+    border-radius: 4px;
+}
+.resume h1, .resume h2, .resume h3 {
+    color: #111;
+    font-family: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.resume h1 {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+.resume h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #222;
+    padding-bottom: 2px;
+    margin: 22px 0 8px;
+}
+.resume h3 {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 0 0;
+}
+.resume p, .resume li {
+    font-size: 15px;
+}
+.resume p {
+    margin: 0 0 6px;
+}
+.resume ul {
+    padding-left: 20px;
+    margin: 4px 0 8px;
+}
+.resume a {
+    color: #0a6e8a;
+}
+.resume .resume-head {
+    text-align: center;
+    margin-bottom: 16px;
+}
+.resume .resume-head p {
+    margin: 2px 0;
+}
+.resume .when {
+    float: right;
+    font-weight: normal;
+    margin-left: 12px;
+}
+.resume .normal {
+    font-weight: normal;
+}
+/* Dates/places float right; start each block below them so they never overlap the next line */
+.resume h2, .resume h3, .resume p, .resume ul {
+    clear: both;
+}
+@media screen and (min-width: 769px) {
+    .resume {
+        margin: 0 -3em;
+    }
+}
+@media screen and (max-width: 480px) {
+    .resume {
+        padding: 1.5em 1em;
+    }
+    .resume .when {
+        float: none;
+        display: block;
+        margin-left: 0;
+    }
+}
 .fh5co-cta a:hover, .fh5co-cta a:focus {
     background: #17e7a4;
     color: #000;
