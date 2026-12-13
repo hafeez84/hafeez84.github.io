@@ -56,6 +56,13 @@
 		})
 	};
 
+	// Switching tabs doesn't load a page, so report it to GoatCounter as an event
+	var countTab = function(li) {
+		if (window.goatcounter && window.goatcounter.count) {
+			window.goatcounter.count({ path: 'tab-' + $(li).find('.menu-text').text().toLowerCase(), event: true });
+		}
+	};
+
 	var tabClickTrigger = function() {
 		$('.fh5co-tab-menu a').on('click', function(event) {
 			event.preventDefault();
@@ -66,6 +73,7 @@
 			// add/remove active class
 			$('.fh5co-tab-menu li').removeClass('active');
 			$this.closest('li').addClass('active');
+			countTab($this.closest('li'));
 
 			$('.fh5co-tab-content.active').addClass('animated fadeOutDown');
 
@@ -143,6 +151,7 @@
                       liid = 5;
                   }
                   document.getElementById((liid+1).toString()).classList.add("active");
+                  countTab(document.getElementById((liid+1).toString()));
                   
                   setTimeout(function(){
                       $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
@@ -164,6 +173,7 @@
                   }
                   
                   document.getElementById(liid.toString()).classList.add("active");
+                  countTab(document.getElementById(liid.toString()));
                   setTimeout(function(){
                       $('.fh5co-tab-content.active').addClass('animated fadeOutDown');
                       el.classList.remove("active", 'animated', 'fadeOutDown', 'fadeInUp');
